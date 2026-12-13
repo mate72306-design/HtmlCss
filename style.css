@@ -1,0 +1,496 @@
+
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #09090f;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: 0.18;
+    z-index: -1;
+}
+
+.glow-one {
+    background: #803bff;
+    top: 100px;
+    left: -150px;
+}
+
+.glow-two {
+    background: #087cff;
+    right: -150px;
+    top: 700px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+header {
+    padding: 25px 8%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo, .footer-logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span, .footer-logo span {
+    color: #a879ff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #b9b9c7;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #a879ff;
+}
+
+.nav-button {
+    text-decoration: none;
+    color: white;
+    border: 1px solid #8054d8;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: #8054d8;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 620px;
+    padding: 100px 12%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.subtitle {
+    color: #aa83ff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -3px;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.about-section h2 span {
+    color: #a879ff;
+}
+
+.hero-description {
+    color: #a6a6b5;
+    max-width: 470px;
+    font-size: 14px;
+    line-height: 2;
+    margin: 25px 0 35px;
+}
+
+.main-button {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(90deg, #8048e8, #a56cff);
+    padding: 15px 28px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 30px #8048e844;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px #8048e877;
+}
+
+/* HERO CIRCLE */
+
+.hero-decoration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle {
+    width: 260px;
+    height: 260px;
+    border: 2px solid #8054d8;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 60px #8048e833,
+                inset 0 0 50px #8048e822;
+    animation: floating 4s ease-in-out infinite;
+}
+
+.circle span {
+    font-size: 18px;
+    letter-spacing: 8px;
+    color: #aaa;
+}
+
+.circle h2 {
+    font-size: 45px;
+    color: #b28bff;
+    letter-spacing: 3px;
+}
+
+.circle p {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #aaa;
+    margin-top: 10px;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* =========================
+   PROFILE SECTION
+========================= */
+
+.profile-section {
+    padding: 100px 10%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-heading h2,
+.about-section h2 {
+    font-size: 42px;
+    font-weight: 800;
+}
+
+.section-heading > p:last-child {
+    color: #9999a8;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.profile-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+    background: #12121d;
+    border: 1px solid #29263a;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    transition: 0.4s;
+}
+
+.profile-card:hover {
+    transform: translateY(-12px);
+    border-color: #9761ed;
+    box-shadow: 0 15px 50px #8048e822;
+}
+
+.card-number {
+    position: absolute;
+    z-index: 2;
+    top: 20px;
+    left: 20px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #171421cc;
+    border: 1px solid #8054d8;
+    color: #c7a8ff;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.profile-image {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    background: #22202d;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    transition: 0.5s;
+}
+
+.profile-card:hover .profile-image img {
+    transform: scale(1.07);
+}
+
+.profile-info {
+    padding: 30px;
+}
+
+.member-label {
+    color: #a879ff;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.profile-info h3 {
+    font-size: 38px;
+    margin: 8px 0;
+    letter-spacing: 2px;
+}
+
+.profile-info h3 span {
+    color: #a879ff;
+}
+
+.description {
+    font-size: 13px;
+    color: #aaaaba;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.profile-details {
+    border-top: 1px solid #29263a;
+    padding-top: 20px;
+}
+
+.profile-details div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.profile-details span {
+    color: #858597;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.profile-details strong {
+    font-size: 11px;
+    font-weight: 500;
+    text-align: right;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #29263a;
+    padding-top: 20px;
+    margin-top: 20px;
+    color: #a879ff;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-section {
+    padding: 110px 15%;
+    text-align: center;
+    background: linear-gradient(
+        180deg,
+        transparent,
+        #171225,
+        transparent
+    );
+}
+
+.about-section > p:not(.subtitle) {
+    max-width: 700px;
+    margin: 25px auto;
+    color: #aaaaba;
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.school-tag {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 13px 25px;
+    border: 1px solid #8054d8;
+    border-radius: 30px;
+    color: #c9adff;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.school-tag span {
+    color: #a879ff;
+    margin-right: 8px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    background: #07070c;
+}
+
+footer p {
+    color: #888895;
+    font-size: 12px;
+    margin: 10px 0 25px;
+}
+
+.footer-line {
+    width: 80%;
+    height: 1px;
+    background: #29263a;
+    margin: auto auto 25px;
+}
+
+footer small {
+    color: #656574;
+    font-size: 10px;
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px 6%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 90px 7%;
+        gap: 65px;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .circle {
+        width: 210px;
+        height: 210px;
+    }
+
+    .circle h2 {
+        font-size: 35px;
+    }
+
+    .profile-section {
+        padding: 80px 7%;
+    }
+
+    .profile-container {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+    }
+
+    .section-heading h2,
+    .about-section h2 {
+        font-size: 32px;
+    }
+
+    .about-section {
+        padding: 90px 8%;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-button {
+        padding: 9px 13px;
+    }
+
+    .profile-info {
+        padding: 22px;
+    }
+}
